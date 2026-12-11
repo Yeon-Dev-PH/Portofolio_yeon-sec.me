@@ -1,17 +1,21 @@
-# Jude Marly L. Villaruel - Portfolio
+# MJ Villaruel Portfolio
 
-Single-page portfolio hosted on GitHub Pages at https://yeon-sec.me
+My personal portfolio, live at https://yeon-sec.me
 
-## Files
-- `index.html` - the whole site (HTML, CSS, JS)
-- `data/content.json` - posts, photos, certificates, skills, experience and recommendations. Written by owner mode; edit by hand only if you must.
-- `CNAME` - custom domain for GitHub Pages
-- `.nojekyll` - tells GitHub Pages to serve the files as they are
+I'm an IT student aiming for Blue Team / SOC work. This site is where I keep my projects, certificates and blog posts.
 
-## Deploy
-1. Repo Settings > Pages > Deploy from a branch > `main` / root.
-2. Same page: Custom domain `yeon-sec.me`, tick Enforce HTTPS once the certificate is ready.
-3. At the registrar, set DNS for `yeon-sec.me`:
+## What's in the repo
+
+- `index.html` is the whole site. HTML, CSS and JS all live in this one file.
+- `data/content.json` holds the posts, photos, certificates, skills, experience and recommendations. The site writes to it when I edit, so I don't touch it by hand.
+- `CNAME` is the custom domain for GitHub Pages.
+- `.nojekyll` makes GitHub Pages serve the files as they are.
+
+## Hosting setup
+
+GitHub Pages, branch `main`, root folder. The domain is set under Settings > Pages, with Enforce HTTPS turned on once the certificate is ready.
+
+DNS records at Namecheap:
 
 ```
 A      @     185.199.108.153
@@ -21,7 +25,8 @@ A      @     185.199.111.153
 CNAME  www   Yeon-Dev-PH.github.io
 ```
 
-## Editing the site (owner mode)
-Open the terminal on the site, run your secret login command, then your password. Type `gh-token` once and paste a fine-grained GitHub token limited to this repo with *Contents: read and write*. After that every edit commits `data/content.json` by itself and the site updates in about a minute.
+## Editing the site
 
-If the repo is not named `portfolio`, change `GHR.repo` near the top of the script in `index.html`.
+I log in from the terminal on the site, then run `gh-token` once and paste a fine-grained GitHub token. The token only has access to this repo (Contents: read and write) and stays in my browser. After that, every edit commits `data/content.json` and the site updates in about a minute.
+
+If the repo is ever renamed, update `GHR.repo` near the top of the script in `index.html`.
