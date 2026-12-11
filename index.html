@@ -556,7 +556,7 @@ details.gaps{margin-top:16px;color:var(--mute)}details.gaps summary{cursor:point
 .art2 a{color:var(--acc)}.art2 blockquote{margin:14px 0;padding-left:14px;border-left:3px solid var(--acc);color:var(--mute)}.art2 li{line-height:1.8}
 .od{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc97;margin-right:5px;vertical-align:middle}
 </style>
-<meta name="build" content="2026-12-11a">
+<meta name="build" content="2026-12-11b">
 </head>
 <body>
 <aside>
@@ -855,7 +855,7 @@ ad:['Admin workflow','People review alerts and acknowledge tickets through the H
 ar:['Active response','Wazuh can drop traffic from an offending source with a firewall rule held for 24 hours. The block is applied back on the protected workloads.']};
 const nd=(id,c,x)=>`<button class="an2 ${c}" data-an="${id}" id="n-${id}">${x}</button>`;
 const R={
-info:b=>`<div class="qa"><b>THE PROBLEM</b><p>${esc(b.problem)}</p></div><div class="qa"><b>WHAT I BUILT</b><p>${esc(b.built)}</p></div><div class="analogy"><span class="mono">THINK OF IT LIKE</span><p>${esc(b.analogy)}</p></div>${b.info?`<div class="kv">${b.info.map(r=>`<div><small>${esc(r[0])}</small><b>${esc(r[1])}</b></div>`).join('')}</div>`:`<div class="facts">${b.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>`}`,
+info:b=>`<div class="qa"><b>THE PROBLEM</b><p>${esc(b.problem)}</p></div><div class="qa"><b>WHAT I BUILT</b><p>${esc(b.built)}</p></div>${b.info?`<div class="kv">${b.info.map(r=>`<div><small>${esc(r[0])}</small><b>${esc(r[1])}</b></div>`).join('')}</div>`:`<div class="facts">${b.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>`}`,
 arch:b=>`<p class="pd" style="margin:0 0 16px">Follow the data: workloads send events in, the SIEM core turns them into alerts, and the response side tells people and can block the source. Tap any box.</p><div class="adg" id="adg"><svg class="adsvg" id="adsvg" aria-hidden="true"></svg>
 <div class="azn" style="grid-column:1"><h4 class="mono">PROTECTED WORKLOADS</h4>${nd('fw','guard','<b>GCP firewall + UFW</b><small>Admin IP allowlist</small><span class="tags"><i>HTTPS 443</i><i>SSH 22 · admin only</i></span>')}${nd('a1','','<b>Agent 1 · Odoo 17 demo</b><small>Nginx · Odoo 17 · PostgreSQL · Docker</small><em>Wazuh agent: logs · FIM · auditd</em>')}${nd('a2','','<b>Agent 2 · Secrets vault PoC</b><small>Secrets vault</small><em>Wazuh agent: FIM · SCA · auditd</em>')}</div>
 <div class="zarrow mono">↓ Agent events · 1514/TCP</div>
@@ -987,7 +987,7 @@ case 'ping':{const h=E(a[0]||'localhost');return 'PING '+h+' (127.0.0.1): 56 dat
 case 'nmap':{const h=E(a[0]||'jude-portfolio.local');return 'Starting scan of '+h+'\nPORT      STATE     SERVICE\n22/tcp    closed    ssh        (admin IPs only)\n80/tcp    open      http\n443/tcp   open      https\n1514/tcp  filtered  wazuh-agent\nDone: 1 host up. Nothing to see here, analyst.'}
 case 'gh-token':startTok();return 'Paste a fine-grained token for '+GHR.owner+'/'+GHR.repo+' (Contents: read and write). Input is hidden.';
 case 'forget-token':try{localStorage.removeItem('ghtok')}catch(e){}svs('idle',needTok()?'Saving off: type gh-token':'Auto-save on');return 'token removed from this browser';
-case 'version':return 'portfolio build 2026-12-11a';
+case 'version':return 'portfolio build 2026-12-11b';
 case 'logout':setOwner(false);return 'logged out';
 default:return knock(line).then(ok=>{if(ok){HIST.pop();HI=HIST.length;const l=O.lastElementChild;if(l)l.remove();startAuth();return ''}return '<span class="terr">bash: '+E(c0)+': command not found</span>. Try <b>help</b>.'})}}
 function tTab(){const v=C.value,sp=v.lastIndexOf(' ');if(sp<0){const m=CMDS.map(x=>x[0]).filter(n=>n.startsWith(v));if(m.length==1)C.value=m[0]+' ';else if(m.length>1)tp('<div class="tdim">'+m.join('  ')+'</div>');return}
